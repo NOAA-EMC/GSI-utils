@@ -7,8 +7,15 @@ if [[ $MACHINE_ID = jet* ]] ; then
         source /apps/lmod/lmod/init/bash
     fi
     module purge
+
 elif [[ $MACHINE_ID = container* ]] ; then
     source /usr/lmod/lmod/init/bash
+    module purge
+
+elif [[ $MACHINE_ID = aws-ec2* ]] ; then
+    if ( ! eval module help > /dev/null 2>&1 ) ; then
+        source /usr/share/lmod/lmod/init/bash
+    fi
     module purge
 
 elif [[ $MACHINE_ID = hera* || $MACHINE_ID = ursa* ]] ; then
@@ -42,6 +49,20 @@ elif [[ $MACHINE_ID = s4* ]] ; then
 elif [[ $MACHINE_ID = wcoss2 ]]; then
     # We are on WCOSS2
     module reset
+
+elif [[ $MACHINE_ID = nimbus ]] ; then
+    # We are on Nimbus (wcoss3)
+    # Source Intel oneAPI environment (disable unbound variable check temporarily)
+    set +u
+    source /opt/intel/oneapi/compiler/2026.1/env/vars.sh > /dev/null 2>&1
+    source /opt/intel/oneapi/mpi/2021.18/env/vars.sh > /dev/null 2>&1
+    set -u
+    # Save oneAPI library paths before module load
+    export ONEAPI_LD_PATH="${LD_LIBRARY_PATH}"
+    if ( ! eval module help > /dev/null 2>&1 ) ; then
+        source /usr/share/lmod/lmod/init/bash
+    fi
+    module purge
 
 elif [[ $MACHINE_ID = cheyenne* ]] ; then
     # We are on NCAR Cheyenne
