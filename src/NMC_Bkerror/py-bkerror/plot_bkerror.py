@@ -9,7 +9,7 @@ from splat import splat
 try:
     import lib_mapping as lmapping
     plot_map = True
-except:
+except ImportError:
     print('lib_mapping module is not in your path')
     print('No maps will be produced')
     plot_map = False
