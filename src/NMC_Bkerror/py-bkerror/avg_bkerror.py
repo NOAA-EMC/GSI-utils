@@ -8,7 +8,7 @@ for mon in ['jan','feb','mar','apr','may','june','july','aug','sept','oct','nov'
     nsig,nlat,nlon = bkerror.get_header(filename)
     ivar,agvin,bgvin,wgvin,corzin,hscalesin,vscalesin,corq2in,corsstin,hsstin,corpin,hscalespin = bkerror.get_bkerror(filename,nsig,nlat,nlon)
     if not nmon:
-        print('initalize arrays')
+        print('initialize arrays')
         agvout = np.zeros(agvin.shape, agvin.dtype)
         bgvout = np.zeros(bgvin.shape, bgvin.dtype)
         wgvout = np.zeros(wgvin.shape, wgvin.dtype)
