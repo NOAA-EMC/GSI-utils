@@ -9,7 +9,7 @@ local bacio_ver=os.getenv("bacio_ver") or "2.4.1"
 local w3emc_ver=os.getenv("w3emc_ver") or "2.13.0"
 local gsi_ncdiag_ver=os.getenv("gsi_ncdiag_ver") or "1.1.3"
 local cmake_ver=os.getenv("cmake_ver") or "3.31.11"
-local stack_python_ver=os.getenv("stack_python_ver") or "3.11.15"
+local python_ver=os.getenv("python_ver") or "3.11.15"
 local python_venv_ver=os.getenv("python_venv_ver") or "1.0"
 local py_setuptools_ver=os.getenv("py_setuptools_ver") or "73.0.1"
 local py_numpy_ver=os.getenv("py_numpy_ver") or "1.26.4"
@@ -27,7 +27,7 @@ load(pathJoin("cmake", cmake_ver))
 load(pathJoin("netcdf-c", netcdf_c_ver))
 load(pathJoin("netcdf-fortran", netcdf_fortran_ver))
 
-load(pathJoin("python", stack_python_ver))
+load(pathJoin("python", python_ver))
 load(pathJoin("python-venv", python_venv_ver))
 load(pathJoin("py-setuptools", py_setuptools_ver))
 load(pathJoin("py-numpy", py_numpy_ver))
