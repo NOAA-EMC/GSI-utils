@@ -117,7 +117,10 @@ def _interp2d(x, y, z, kind='linear'):
     kind: interpolation method - 'linear' or 'cubic' (requires scipy >= 1.9)
     Returns a callable f(x_new, y_new) producing shape (len(y_new), len(x_new)).
     '''
-    f = RegularGridInterpolator((y, x), z, method=kind, bounds_error=False, fill_value=None)
+    try:
+        f = RegularGridInterpolator((y, x), z, method=kind, bounds_error=False, fill_value=None)
+    except ValueError as e:
+        raise ValueError(f"Unsupported interpolation kind '{kind}' for RegularGridInterpolator; try '--interpkind linear' or upgrade SciPy.") from e
     def wrapper(x_new, y_new):
         yy, xx = np.meshgrid(y_new, x_new, indexing='ij')
         pts = np.column_stack([yy.ravel(), xx.ravel()])
