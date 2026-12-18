@@ -40,6 +40,21 @@ load(pathJoin("sfcio", sfcio_ver))
 load(pathJoin("nemsio", nemsio_ver))
 load(pathJoin("wrf-io", wrf_io_ver))
 load(pathJoin("ncio", ncio_ver))
+
+-- The ncio module currently reports /work paths even though this Nimbus
+-- installation is mounted under /lfs-c1b/work.
+local ncio_root = os.getenv("ncio_ROOT")
+if ncio_root and ncio_root:sub(1, 6) == "/work/" then
+  ncio_root = "/lfs-c1b" .. ncio_root
+  prepend_path("CMAKE_PREFIX_PATH", ncio_root)
+  prepend_path("LD_LIBRARY_PATH", pathJoin(ncio_root, "lib64"))
+  prepend_path("CPATH", pathJoin(ncio_root, "include"))
+  setenv("ncio_ROOT", ncio_root)
+  setenv("NCIO_INC", pathJoin(ncio_root, "include"))
+  setenv("NCIO_LIB", pathJoin(ncio_root, "lib64", "libncio.a"))
+  setenv("NCIO_LIBDIR", pathJoin(ncio_root, "lib64", "libncio.a"))
+end
+
 load(pathJoin("gsi-ncdiag", gsi_ncdiag_ver))
 load(pathJoin("openblas", openblas_ver))
 
